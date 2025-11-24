@@ -1,0 +1,499 @@
+<!--
+  index.html
+  Ready for GitHub (GitHub Pages friendly)
+
+  Instructions:
+  1) Create a new GitHub repo (public or private). Add this file as the repo root index.html.
+  2) Create a folder named `assets/` and place your portfolio PPTX file there as
+       assets/Sehnaz_Hussain_Portfolio.pptx
+     (or update the filename inside the <a id="downloadPpt"> link below).
+  3) Optionally add README.md, LICENSE, and .gitignore files to the repo.
+  4) To publish: enable GitHub Pages in repo Settings -> Pages -> Branch: main / (root) or use /docs folder.
+
+  NOTE: This file is self-contained and uses only relative paths so it works with GitHub Pages.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sehnaz — Portfolio (Interactive)</title>
+  <meta name="description" content="Sehnaz — Aspiring Data Actuarist. Portfolio: projects, skills, contact." />
+  <meta name="color-scheme" content="light dark" />
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --bg-gradient: linear-gradient(180deg,#ffffff 0%, #ffffff 100%);
+      --card:#ffffff;
+      --accent:#ff4da6;
+      --accent-soft:#ff8ec9;
+      --text:#4a4a4a;
+      --muted:#7d6f79;
+      --shadow: 0 6px 18px rgba(255,140,180,0.22);
+      --container-max:1100px;
+      --radius:14px;
+      --focus-ring: 3px solid rgba(201,60,120,0.18);
+    }
+    /* Basic reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html,body { height:100%; }
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:#ffffff;
+      color: var(--text);
+      padding:28px;
+      display:flex;
+      justify-content:center;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--container-max);
+      background: #ffffffcc;
+      backdrop-filter: blur(6px);
+      border-radius:18px;
+      padding:22px;
+      box-shadow: 0 12px 30px rgba(255,150,200,0.30);
+    }
+
+    header.site-header{ display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px; }
+    .hero{ display:flex; gap:14px; align-items:center; }
+    .avatar{
+      width:88px; height:88px; border-radius:12px;
+      background: linear-gradient(135deg,#ff9ccf,#ff4da6);
+      display:flex; align-items:center; justify-content:center; color:white; font-size:28px; font-weight:700;
+      box-shadow: 0 6px 15px rgba(255,50,150,0.25);
+    }
+    .avatar[aria-hidden="false"]{ border: 2px solid rgba(255,255,255,0.06); }
+
+    .hero h1{ margin:0; font-size:20px; color:#b12d73; letter-spacing:0.2px; }
+    .hero p{ margin:4px 0 0; color:var(--muted); font-size:13px; }
+
+    nav.site-nav a{ margin-left:12px; text-decoration:none; color:var(--muted); font-weight:600; font-size:14px; }
+    nav.site-nav a:hover, nav.site-nav a:focus{ color:var(--accent); outline:none; }
+
+    .grid{ display:grid; gap:20px; grid-template-columns: 1fr 320px; align-items:start; }
+    main.content, aside.sidebar { background:var(--card); padding:18px; border-radius:var(--radius); box-shadow:var(--shadow); }
+    .section-title{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; }
+    .section-title h2{ margin:0; font-size:16px; color:var(--accent); }
+    .pill{ background:#ffd1e9; padding:6px 12px; border-radius:999px; font-size:12px; color:#b64c85; }
+
+    .skills{ display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+    .skill-wrapper{ position:relative; display:inline-block; }
+    .skill{
+      appearance:none; border:1px solid #ffd0e6; background:#ffe0ee; padding:10px 14px; border-radius:12px;
+      font-size:13px; color:#b64c85; cursor:pointer; user-select:none; transition: transform .12s ease, box-shadow .12s ease, background .12s;
+      box-shadow: 0 6px 12px rgba(255,140,180,0.08);
+    }
+    .skill:hover{ transform: translateY(-6px) scale(1.03); box-shadow: 0 12px 24px rgba(255,120,180,0.12); }
+    .skill:active{ transform: scale(0.98); }
+    .skill.selected{ background: linear-gradient(90deg,#ff8fc8,#ff4da6); color:#fff; box-shadow:0 14px 30px rgba(255,80,160,0.18); border-color:transparent; transform: translateY(-6px) scale(1.04); }
+
+    @keyframes pop { 0%{transform:scale(1)} 30%{transform:scale(1.12)} 60%{transform:scale(.98)} 100%{transform:scale(1)} }
+    .skill.pop{ animation: pop .36s cubic-bezier(.2,.9,.3,1); }
+
+    /* ripple */
+    .ripple { position:absolute; border-radius:50%; transform: translate(-50%,-50%) scale(.01); pointer-events:none; opacity:.45;
+              background: radial-gradient(circle, rgba(255,255,255,0.6) 10%, rgba(255,255,255,0) 40%);
+              transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+
+    a.cta{ display:inline-block; margin-top:12px; padding:10px 14px; background:var(--accent); color:white; font-weight:700; border-radius:10px; text-decoration:none; box-shadow:0 6px 18px rgba(255,90,160,0.22);}    
+    a.cta:hover, a.cta:focus{ opacity:.95; outline: none; }
+
+    footer.page-footer{ margin-top:14px; text-align:center; color:var(--muted); font-size:13px; }
+
+    /* modal */
+    .modal-backdrop{ position:fixed; inset:0; background:rgba(5,5,10,0.45); display:none; align-items:center; justify-content:center; z-index:1000; padding:20px; }
+    .modal-backdrop.open{ display:flex; }
+    .modal{ width:100%; max-width:720px; background:white; border-radius:12px; padding:20px; box-shadow:0 20px 60px rgba(10,10,20,0.35); transform:translateY(10px); opacity:0; transition: transform .22s ease, opacity .22s ease; }
+    .modal.open{ transform:translateY(0); opacity:1; }
+    .modal-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .modal-title{ font-size:18px; color:var(--accent); margin:0; }
+    .modal-close{ background:transparent; border:none; font-size:20px; cursor:pointer; padding:6px; border-radius:6px; }
+    .modal-close:focus{ outline:var(--focus-ring); }
+    .modal-body p{ margin:0 0 8px; color:var(--text); }
+    .project-list{ margin-top:8px; padding-left:16px; }
+    .modal-footer{ display:flex; gap:8px; justify-content:flex-end; margin-top:12px; }
+    .btn{ padding:8px 12px; border-radius:8px; border:none; cursor:pointer; font-weight:600; }
+    .btn.primary{ background:var(--accent); color:white; }
+    .btn.ghost{ background:#f7f3f7; color:var(--text); border:1px solid #eee; }
+
+    /* accessibility */
+    .skill:focus-visible, .cta:focus-visible, .btn:focus-visible { outline: var(--focus-ring); outline-offset:4px; }
+    @media (max-width: 900px) { .grid{ grid-template-columns: 1fr; } .avatar{ width:76px; height:76px; } }
+
+    /* respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .skill, .skill.pop, .ripple, .modal { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="page">
+    <header class="site-header">
+      <div class="hero" aria-hidden="false">
+        <img class="avatar" src="assets/profile.jpg" alt="Photo of Sehnaz" style="object-fit:cover;" />
+        <div>
+          <h1>Sehnaz</h1>
+          <p>Aspiring Data Actuarist · Businesswoman · Vlogger · Makeup Lover</p>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="grid" role="main">
+      <main class="content" id="mainContent" tabindex="-1">
+        <section id="about" aria-labelledby="about-title">
+          <div class="section-title"><h2 id="about-title">About Me</h2><span class="pill">Creative & Analytical</span></div>
+          <p>I am a data-driven young professional combining analytics, finance, and creativity. I love turning numbers into stories and ideas into businesses.</p>
+        </section>
+
+        <section id="skills" aria-labelledby="skills-title">
+          <div class="section-title"><h2 id="skills-title">Skills</h2><span class="pill">Tap a skill — see it pop!</span></div>
+
+          <div class="skills" id="skillsContainer" role="list">
+            <!-- buttons are accessible and togglable -->
+            <div class="skill-wrapper" role="listitem"><button class="skill" data-skill="Statistics" aria-pressed="false">Statistics</button></div>
+            <div class="skill-wrapper" role="listitem"><button class="skill" data-skill="Python" aria-pressed="false">Python</button></div>
+            <div class="skill-wrapper" role="listitem"><button class="skill" data-skill="Financial Analysis" aria-pressed="false">Financial Analysis</button></div>
+            <div class="skill-wrapper" role="listitem"><button class="skill" data-skill="Data Visualization" aria-pressed="false">Data Visualization</button></div>
+            <div class="skill-wrapper" role="listitem"><button class="skill" data-skill="IBM Tools" aria-pressed="false">IBM Tools</button></div>
+            <div class="skill-wrapper" role="listitem"><button class="skill" data-skill="Branding" aria-pressed="false">Branding</button></div>
+            <div class="skill-wrapper" role="listitem"><button class="skill" data-skill="Marketing" aria-pressed="false">Marketing</button></div>
+            <div class="skill-wrapper" role="listitem"><button class="skill" data-skill="Content Creation" aria-pressed="false">Content Creation</button></div>
+          </div>
+        </section>
+
+        <section id="education" aria-labelledby="edu-title">
+          <div class="section-title"><h2 id="edu-title">Education</h2><span class="pill">Academic Excellence</span></div>
+          <ul>
+            <li><strong>LPU</strong> — BSc Hons Statistics (CGPA 9.2)</li>
+            <li><strong>KCM World School</strong> — 93.4%</li>
+            <li><strong>Tagore Public School</strong> — 96.3%</li>
+            <li><strong>Currently Pursuing:</strong> MBA in Business Analytics</li>
+          </ul>
+        </section>
+
+        <section id="projects" aria-labelledby="proj-title">
+          <div class="section-title"><h2 id="proj-title">Projects</h2><span class="pill">Practical Work</span></div>
+          <ul>
+            <li><strong>HUM Foundation:</strong> Led sustainability and community initiatives.</li>
+            <li><strong>AI Chatbot (IBM):</strong> NLP-based chatbot graduation project.</li>
+            <li><strong>Athnoura Brand:</strong> Campus startup making ₹16,000 in 2 days.</li>
+            <li><strong>WACC & Financial Analysis:</strong> SPIC vs RCF comparative evaluation.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="achieve-title">
+          <div class="section-title"><h2 id="achieve-title">Achievements</h2><span class="pill">Leadership & Excellence</span></div>
+          <ul>
+            <li>Head Girl · IMO & NSO top ranks</li>
+            <li>IBM Data & AI workshops</li>
+            <li>Python & Visualization certifications</li>
+            <li>EY Leadership & Innovation seminar attendee</li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="sidebar" id="contact" aria-labelledby="contact-title">
+        <div class="section-title"><h2 id="contact-title">Contact</h2><span class="pill">Let’s Connect</span></div>
+        <p><strong>📞 Phone:</strong> +91 90345 08071</p>
+        <p><strong>✉ Email:</strong> shehnaazhussain004@gmail.com</p>
+        <p><strong>🔗 LinkedIn:</strong> <a href="https://www.linkedin.com/in/shehnaaz-dilawar" target="_blank" rel="noopener noreferrer">/shehnaaz-dilawar</a></p>
+        <p><strong>📍 Location:</strong> Saket, Delhi</p>
+
+        <!-- Place portfolio file in assets/ and the link will work on GitHub Pages -->
+        <a class="cta" id="downloadPpt" href="assets/Sehnaz_Hussain_Portfolio.pptx" download="Sehnaz_Hussain_Portfolio.pptx">Download Portfolio PPTX</a>
+        <footer class="page-footer">Made with ♥ by Sehnaz</footer>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Modal backdrop -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal" role="document" aria-live="polite">
+      <div class="modal-header">
+        <h3 id="modalTitle" class="modal-title">Title</h3>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <p>Loading...</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn ghost" id="modalCloseBtn">Close</button>
+        <button class="btn primary" id="modalAction" style="display:none">Open Related File</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Elements
+      const skillButtons = Array.from(document.querySelectorAll('.skill'));
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const modal = modalBackdrop.querySelector('.modal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      const modalClose = document.getElementById('modalClose');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalAction = document.getElementById('modalAction');
+
+      // Example projects mapped to each skill (kept from original)
+      const skillExamples = {
+        "Statistics": {
+          title: "Statistics — Example Projects",
+          description: "Projects that showcase statistical analysis, hypothesis testing and real-world data interpretation.",
+          projects: [
+            {name: "Price Gaps Research", desc: "A research project on price gaps in financial markets with statistical modeling and hypothesis testing."},
+            {name: "Survey Data Analysis", desc: "Designed and analyzed a household survey to extract insights using ANOVA and regression."},
+            {name: "Time Series Study", desc: "Forecasting monthly sales using ARIMA and evaluating model accuracy."}
+          ]
+        },
+        "Python": {
+          title: "Python — Example Projects",
+          description: "Python projects focusing on data cleaning, modeling and automation.",
+          projects: [
+            {name: "Data Cleaning Pipeline", desc: "Automated ETL for messy CSVs using pandas and custom functions."},
+            {name: "NLP Chatbot Prototype", desc: "Built the chatbot core logic for the graduation project (tokenization, intent mapping)."},
+            {name: "Model Deployment Script", desc: "Packaged and scheduled model inference jobs using Python and cron."}
+          ]
+        },
+        "Financial Analysis": {
+          title: "Financial Analysis — Example Projects",
+          description: "Analysis and reporting projects related to corporate finance and valuation.",
+          projects: [
+            {name: "WACC Calculation", desc: "Computed WACC for comparative analysis between SPIC and RCF with sensitivity analysis."},
+            {name: "Campus Stall P&L", desc: "Prepared P&L for Athnoura launch, tracked costs and revenue to find breakeven."},
+            {name: "Ratio Analysis Report", desc: "Comprehensive financial ratios and trend analysis for a mid-size company."}
+          ]
+        },
+        "Data Visualization": {
+          title: "Data Visualization — Example Projects",
+          description: "Visual data storytelling using charts, dashboards and interactive plots.",
+          projects: [
+            {name: "Sales Dashboard", desc: "Interactive dashboard for monthly sales by region (plotly/matplotlib)."},
+            {name: "Survey Insights Visuals", desc: "Infographics summarizing key survey outcomes for stakeholders."},
+            {name: "Model Performance Charts", desc: "ROC, confusion matrix and error distributions for model comparison."}
+          ]
+        },
+        "IBM Tools": {
+          title: "IBM Tools — Example Projects",
+          description: "Hands-on work and certifications completed using IBM learning resources.",
+          projects: [
+            {name: "IBM AI Workshop", desc: "Completed modules on AI fundamentals and applied use-cases."},
+            {name: "IBM Chatbot Level 1", desc: "Built a basic conversational flow and integrated intents."},
+            {name: "Watson Studio Notebook", desc: "Analyzed dataset using Watson Studio notebooks and shared results."}
+          ]
+        },
+        "Branding": {
+          title: "Branding — Example Projects",
+          description: "Brand positioning, packaging and campus launch work for small brands.",
+          projects: [
+            {name: "Athnoura Brand Launch", desc: "Conceptualized brand identity and on-campus marketing for initial sales."},
+            {name: "Social Media Kit", desc: "Designed templates and voice guidelines for posts and stories."},
+            {name: "Packaging Mockups", desc: "Created packaging concepts and visuals to test consumer appeal."}
+          ]
+        },
+        "Marketing": {
+          title: "Marketing — Example Projects",
+          description: "Marketing experiments, campaigns and performance tracking.",
+          projects: [
+            {name: "Campus Stall Campaign", desc: "Ran a short-term campaign that generated ₹16,000 in two days."},
+            {name: "Influencer Outreach", desc: "Micro-influencer collaboration to promote on-campus sales."},
+            {name: "Email Funnel Test", desc: "A/B tested subject lines and measured open/click rates."}
+          ]
+        },
+        "Content Creation": {
+          title: "Content Creation — Example Projects",
+          description: "Vlogs, blogs and short-form content creation for personal brand growth.",
+          projects: [
+            {name: "Vlog Series", desc: "Weekly vlogs documenting campus life, projects and tutorials."},
+            {name: "How-to Guides", desc: "Step-by-step articles on data analysis basics and tools."},
+            {name: "Portfolio Videos", desc: "Short promos showcasing product launches like Athnoura."}
+          ]
+        }
+      };
+
+      // Utility: get all focusable elements inside modal
+      function getFocusableModalElements() {
+        return modal.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])');
+      }
+
+      // Trap focus inside modal
+      function trapFocus(e) {
+        if (!modalBackdrop.classList.contains('open')) return;
+        const focusable = Array.from(getFocusableModalElements());
+        if (focusable.length === 0) {
+          e.preventDefault();
+          modalClose.focus();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.key === 'Tab') {
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        } else if (e.key === 'Escape') {
+          closeModal();
+        }
+      }
+
+      // ripple creation
+      function createRipple(wrapper, x, y) {
+        // wrapper is .skill-wrapper
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        const size = Math.max(wrapper.offsetWidth, wrapper.offsetHeight);
+        ripple.style.width = ripple.style.height = size + 'px';
+        wrapper.appendChild(ripple);
+        // force layout then animate
+        requestAnimationFrame(() => {
+          ripple.style.transform = 'translate(-50%, -50%) scale(1)';
+          ripple.style.opacity = '0';
+        });
+        setTimeout(() => {
+          ripple.remove();
+        }, 620);
+      }
+
+      // open modal with skill data
+      let lastFocusedTrigger = null;
+      function openModalForSkill(skillName, triggerBtn) {
+        const data = skillExamples[skillName];
+        if (!data) return;
+        lastFocusedTrigger = triggerBtn;
+        modalTitle.textContent = data.title;
+        modalBody.innerHTML = '';
+        const desc = document.createElement('p');
+        desc.textContent = data.description;
+        modalBody.appendChild(desc);
+
+        const ul = document.createElement('ul');
+        ul.className = 'project-list';
+        data.projects.forEach(p => {
+          const li = document.createElement('li');
+          li.innerHTML = `<strong>${p.name}</strong>: ${p.desc}`;
+          ul.appendChild(li);
+        });
+        modalBody.appendChild(ul);
+
+        modalAction.style.display = 'inline-block';
+        modalAction.textContent = 'View Related File';
+        modalAction.onclick = () => {
+          // replace with actual project link or keep as portfolio download
+          window.open(document.getElementById('downloadPpt').href, '_blank', 'noopener');
+        };
+
+        modalBackdrop.classList.add('open');
+        modal.classList.add('open');
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+
+        // focus management
+        const focusables = getFocusableModalElements();
+        (focusables.length ? focusables[0] : modalClose).focus();
+        document.addEventListener('keydown', trapFocus);
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove('open');
+        modal.classList.remove('open');
+        modalBackdrop.setAttribute('aria-hidden', 'true');
+        document.removeEventListener('keydown', trapFocus);
+        if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+          lastFocusedTrigger.focus();
+        }
+      }
+
+      // skill click/keyboard setup (use pointerdown for better perf on touch)
+      skillButtons.forEach(btn => {
+        const wrapper = btn.parentElement;
+
+        // pointerdown to capture coords for ripple
+        wrapper.addEventListener('pointerdown', (ev) => {
+          const rect = btn.getBoundingClientRect();
+          const offsetX = (ev.clientX || rect.left + rect.width / 2) - rect.left;
+          const offsetY = (ev.clientY || rect.top + rect.height / 2) - rect.top;
+          createRipple(wrapper, offsetX, offsetY);
+        });
+
+        // click: toggle selection and open modal
+        btn.addEventListener('click', (e) => {
+          // toggle selected visual state
+          const isPressed = btn.getAttribute('aria-pressed') === 'true';
+          if (isPressed) {
+            btn.classList.remove('selected');
+            btn.setAttribute('aria-pressed', 'false');
+            // if toggled off, just close modal if it's open
+            if (modalBackdrop.classList.contains('open')) closeModal();
+            return;
+          }
+          // else select this one and open modal
+          // clear previous selection
+          skillButtons.forEach(s => {
+            s.classList.remove('selected');
+            s.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('pop', 'selected');
+          btn.setAttribute('aria-pressed', 'true');
+
+          // remove pop after animation end
+          btn.addEventListener('animationend', () => btn.classList.remove('pop'), { once: true });
+
+          const skillName = btn.dataset.skill;
+          openModalForSkill(skillName, btn);
+        });
+
+        // keyboard activation (space/enter handled by button by default but add space handling)
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === ' ' || e.key === 'Spacebar') {
+            // some browsers do not trigger click on space for buttons, prevent scroll
+            e.preventDefault();
+            btn.click();
+          }
+        });
+      });
+
+      // modal close handlers
+      modalClose.addEventListener('click', closeModal);
+      modalCloseBtn.addEventListener('click', closeModal);
+
+      // close if backdrop clicked outside modal
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) {
+          closeModal();
+        }
+      });
+
+      // when modal hidden, clear selected states to keep UI consistent
+      const observer = new MutationObserver(() => {
+        if (!modalBackdrop.classList.contains('open')) {
+          skillButtons.forEach(s => {
+            s.classList.remove('selected');
+            s.setAttribute('aria-pressed', 'false');
+          });
+        }
+      });
+      observer.observe(modalBackdrop, { attributes: true, attributeFilter: ['class'] });
+
+    })();
+  </script>
+</body>
+</html>
